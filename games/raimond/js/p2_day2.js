@@ -50,7 +50,7 @@ const _ambTick60 = p2AmbTick;
 p2AmbTick = function () {
   _ambTick60(); if (P2.day != 2 || !P2.d2b || P2.cut || P2.ui || P2.choice || subsBusy()) return;
   const D = P2.d2b, E = D.ev, n = Object.keys(D.todo).length, rm = roomAt(PL3.x, PL3.z, PL3.y), up = PL3.y > 1.5; D.t++;
-  if (!E.sis && up && rm == 'sister') { E.sis = 1; SFX3.whisper(.3, 1.6); say3(['|(...hitori...)', 'Hitori|...Hello?', '|Nothing. A room that smells of somebody else\'s shampoo.']) }
+  if (!E.sis && up && rm == 'sister') { E.sis = 1; say3(['|A room that smells of somebody else\'s shampoo.', 'Hitori|...Nice shampoo.']) }
   if (!E.tv && n >= 2 && !up && rm == 'living') { E.tv = 1; say3(['|The TV is on. She doesn\'t remember turning it on.', 'Hitori|...Old house. Old TV.']) }
   if (!E.knock && D.todo.mail && n >= 4 && (up || rm != 'hall')) { E.knock = D.t; const fd = H3.inter.find(i => i.id == 'frontdoor'), p = fd ? bc(fd.box) : [8.7, 1, 13.9];
     for (let i = 0; i < 3; i++) setTimeout(() => sOneShot(p, 30, (t, o) => { sHit('brown', t, .003, .12, 1.4 * opt.s / 10, o, sF('lowpass', 420)); sTone('sine', 110, 70, t, .003, .1, .8 * opt.s / 10, o) }), i * 420);
