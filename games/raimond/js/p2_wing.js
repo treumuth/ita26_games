@@ -40,7 +40,8 @@ function wingBuild() {
   const lamp = (x, y, z, c, r, k = .55) => NEONL.push({ p: [x, y, z], c: c.map(v => v * k * 1.9), r: r * 1.15 });
   lRaw(() => {
     // ---------------------------------------------------------------- the wing's shell
-    mb.box('cfloor', 0, -.1, WING_Z, HOUSE_W, 0, 0, { skip: 'nsewb', us: 1.6 });
+    // (v78: with a hole in the laundry room for the stairs down to the basement: STAIRH = x 11.55..12.35, z -5.2..-.4)
+    for (const [a, b, c, d] of [[0, WING_Z, 11.55, 0], [12.35, WING_Z, HOUSE_W, 0], [11.55, WING_Z, 12.35, -5.2], [11.55, -.4, 12.35, 0]]) mb.box('cfloor', a, -.1, b, c, 0, d, { skip: 'nsewb', us: 1.6 });
     mb.box('deck', 8.4, 2.8, WING_Z, HOUSE_W, 3, 0, { skip: 'nsew', tf: { b: 'ceil' }, us: 1.4 });   // the ground floor's ceiling is the terrace's deck and the study's floor
     mb.box('cfloor', 0, 2.8, WING_Z, 8.4, 3, 0, { skip: 'nsew', tf: { b: 'ceil' }, us: 1.6 });
     mb.box('ceil', 0, 5.8, WING_Z, 8.4, 5.9, 0, { skip: 'nsewt', us: 2 });
@@ -97,14 +98,14 @@ function wingBuild() {
       lamp(2.0, 2.4, -5.0, VI, 5, .45); lamp(6.5, 2.4, -3.2, AM, 4.5, .45); lamp(7.9, 1.5, -6.0, [1, .75, .5], 4, .6);   // the floor lamp
     }
     // ---------------------------------------------------------------- the laundry room
-    mb.box('tilef', 9.6, .001, WING_Z, 12.4, .004, 0, { skip: 'nsewb', us: 1 });
+    for (const [a, b, c, d] of [[9.6, WING_Z, 11.55, 0], [11.55, WING_Z, 12.4, -5.2], [11.55, -.4, 12.4, 0]]) mb.box('tilef', a, .001, b, c, .004, d, { skip: 'nsewb', us: 1 });
     for (const [x, t] of [[10.0, 'washer'], [10.75, 'dryer']]) { mb.box('porcelain', x - .32, 0, -6.4, x + .32, .86, -5.8, { bev: .02 }); mb.lathe('chrome', [[.2, 0], [.22, .02]], { cx: x, cz: -5.79, seg: 14 }); hs(x - .32, 0, -6.4, x + .32, .86, -5.8) }
     for (const x of [10.0, 10.75]) neon.box('white', x + .18, .78, -5.79, x + .24, .8, -5.78, E([.3, 1, .4]));
     mb.box('grate', 11.0, .005, -3.2, 11.5, .01, -2.7, { skip: 'nsewb' });
     for (const y of [2.3, 2.5]) mb.tube('chrome', [[9.7, y, -6.3], [12.3, y, -6.3]], [.04, .04], { seg: 6 });
     mb.tube('chrome', [[12.2, 0, -6.3], [12.2, 2.5, -6.3]], [.05, .05], { seg: 6 });
-    for (let i = 0; i < 4; i++) mb.box(['sofa', 'curtain', 'duvet', 'linen'][i], 10.0 + i * .5, 1.5, -1.0, 10.3 + i * .5, 2.2, -.98);
-    mb.box('chrome', 9.8, 2.22, -1.02, 12.2, 2.24, -.96); inter('laundryline', [9.8, 1.4, -1.2, 12.2, 2.3, -.8], 'Laundry', () => P2S.look('laundryline'));
+    for (let i = 0; i < 4; i++) mb.box(['sofa', 'curtain', 'duvet', 'linen'][i], 9.85 + i * .4, 1.5, -1.0, 10.1 + i * .4, 2.2, -.98);
+    mb.box('chrome', 9.7, 2.22, -1.02, 11.45, 2.24, -.96); inter('laundryline', [9.7, 1.4, -1.2, 11.45, 2.3, -.8], 'Laundry', () => P2S.look('laundryline'));
     inter('washer', [9.6, 0, -6.45, 11.1, .9, -5.7], 'Washing machine', () => P2S.look('washer'));
     mb.box('white', 10.3, 2.74, -3.4, 11.7, 2.78, -3.2, E(WH)); lamp(11, 2.5, -3.3, [.75, .95, .85], 4.5, .5);
     // ---------------------------------------------------------------- the workshop

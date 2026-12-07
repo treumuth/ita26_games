@@ -108,7 +108,9 @@ function reachCut(c) {
 }
 const bc = b => [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2];
 const _doorUse53 = doorUse;
-doorUse = function (d) { if (d.locked) { const m = typeof d.locked == 'function' ? d.locked() : d.locked; if (m) return _doorUse53(d) }
+// (v78: the lock is asked only once. Asking twice opened the bad ending's door and then shut it again, because the
+//  first call starts the scene and the second one, finding the door "unlocked", toggled it closed)
+doorUse = function (d) { if (d.locked) { const m = typeof d.locked == 'function' ? d.locked() : d.locked; if (m) { if (m === 'skip') return; SFX3.locked(); if (m !== true) say3([m]); return } }
   const knob = M4.pt(d.obj.M, [DOORW - .09, 1.0, 0]); reachThen(knob, () => _doorUse53(d), { len: 24 }) };
 
 // ---------------------------------------------------------------- light switches, one per room, by a door

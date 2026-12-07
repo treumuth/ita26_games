@@ -135,7 +135,7 @@ function drawWorld() {
   for (let i = 0; i < 14; i++) { const px = (i * 97 + tick * (.2 + i % 3 * .1)) % VW, py = (i * 53 - tick * (.15 + i % 4 * .05) + VH * 8) % VH; r(px, py, 1, 1, PCOL[A0.pal] || 'rgba(255,255,255,.4)') }
   S.dkA += ((A0.dark ? 1 : 0) - S.dkA) * .08;
   if (S.dkA > .02) {
-    const o = drawWorld.o || (drawWorld.o = document.createElement('canvas')); o.width = VW; o.height = VH; const g = o.getContext('2d');
+    const o = drawWorld.o || (drawWorld.o = document.createElement('canvas')); if (o.width != VW || o.height != VH) { o.width = VW; o.height = VH } const g = o.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, VW, VH);   // (v85: reuse the darkness canvas instead of reallocating it every frame)
     g.fillStyle = 'rgba(6,4,22,' + ((A0.darkA || .6) * S.dkA) + ')'; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'destination-out';
     const px = S.x - cx, py = S.y - cy - 12, rr = 160 + Math.sin(tick / 20) * 3 + (S.items.includes('lantern') ? 40 : 0), gr = g.createRadialGradient(px, py, 8, px, py, rr); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
     E.filter(e => (e.k == 'fire' || e.glow) && vis(e)).forEach(e => { const q = g.createRadialGradient(e.x - cx, e.y - cy - 8, 4, e.x - cx, e.y - cy - 8, 80); q.addColorStop(0, 'rgba(0,0,0,.95)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, VW, VH) });
